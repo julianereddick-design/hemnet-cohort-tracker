@@ -316,7 +316,7 @@ and is the backstop that makes tier-2 silence safe. Section-by-section reading g
   own all-ads figure for comparison), a note when the week is partly reconstructed, a warning for
   a held-back week, the monthly check against Hemnet's paid figure (from early Dec), the
   estimated weeks, and the CSV link.
-- **Channel:** business → `#hemnet-status`, Mondays 06:15 UTC. Audience entry in `lib/slack-post.js`.
+- **Channel:** business → `#hemnet-status`, Mondays 00:45 UTC. Audience entry in `lib/slack-post.js`.
 - **Dry run:** `node weekly-new-listings.js --dry-run` (fetches Hemnet, reads the DB, prints the
   post; writes and posts nothing). `--smoke` offline.
 

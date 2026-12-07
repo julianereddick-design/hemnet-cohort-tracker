@@ -19,7 +19,7 @@ require('dotenv').config();
 // Pagination stops at 50 pages (2,500 ads). If the window does not fit, we walk for sale and
 // coming soon separately (each gets its own 50 pages) and say so in the run's notes.
 //
-// Cron: daily 05:30 UTC (lib/job-registry.js 'hemnet-ad-daily'). Cost: ~25-30 Oxylabs calls a
+// Cron: daily 00:05 UTC (lib/job-registry.js 'hemnet-ad-daily'). Cost: ~25-30 Oxylabs calls a
 // day (dry run 2026-11-03: 2,209 ads published over ~2.2 days = 46 pages).
 //
 //   node scripts/hemnet-ad-daily.js --smoke     # offline self-test (no DB, no network)

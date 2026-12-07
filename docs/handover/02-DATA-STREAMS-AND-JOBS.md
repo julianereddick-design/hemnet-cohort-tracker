@@ -118,7 +118,7 @@ Tiers are declared in `lib/job-registry.js`; the reasoning is in
 | `chart-hb-ratio.js` | On-demand H/B ratio chart + CSVs | none (DB) | manual | `view-data/…/hb-ratio-*.{html,csv}` |
 | `export-views-wide.js` | Wide-format CSV dump of a cohort | none (DB) | manual | `view-data/…/*.csv` |
 | **Hemnet ad registry (what kind of ad each live ad is)** |||||
-| `scripts/hemnet-ad-daily.js` | Newest ads + upgrades into the registry | Hemnet `/till-salu` newest-first · Oxylabs | daily 05:30 | `hemnet_ad_registry`, `hemnet_ad_package_history`, `hemnet_ad_sweep_run` |
+| `scripts/hemnet-ad-daily.js` | Newest ads + upgrades into the registry | Hemnet `/till-salu` newest-first · Oxylabs | daily 00:05 | `hemnet_ad_registry`, `hemnet_ad_package_history`, `hemnet_ad_sweep_run` |
 | `scripts/hemnet-ad-sweep.js` | Every live ad; marks gone; counts by tier × package | Hemnet `/till-salu` via the census walker · Oxylabs | Sun 06:00 | same three tables |
 | **Sold-match (Hemnet market share)** |||||
 | `sold-match-batch.js` | Fortnightly national sold-match pipeline (sample→match→recheck) | Booli `/slutpriser` + Hemnet `/salda` + SERP bridge · Oxylabs | Mon 07:30 (even wks) | `booli_sold`, `hemnet_sold`, `sold_match`, `sold_spend` |
