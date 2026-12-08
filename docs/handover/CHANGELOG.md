@@ -6,6 +6,21 @@ before it's fixed.
 
 ---
 
+## 2026-12-08 — Views like-for-like: one-site view spikes left out; ad scrape times moved
+
+- **One-site view spikes** are now left out of the like-for-like H% (`lib/views-like-for-like.js`,
+  status `left out: one-site view spike`, new CSV column `spike_intervals_left_out` at the end,
+  flagged in the Slack block). A step is a spike when one site's views ran at 50+ times the
+  week's median home while the home's Hemnet:Booli ratio is 20+ times off the week's pooled
+  ratio. Trigger: Hvitfeldtsgatan 1 (Göteborg, W46), 19→21 Nov Hemnet +28,278 vs Booli +185,
+  which alone lifted the week of 16 Nov from 68.2% to 70.2% and W46's Wk 2 read to 70%.
+  Back to June this leaves out 7 steps (4 Hemnet-sided, 3 Booli-sided); weekly paid H% moves:
+  8 Jun 76.0→75.7, 22 Jun 78.1→78.6, 14 Sep 71.3→71.6, 9 Nov 68.4→68.3, **16 Nov 70.2→68.2**.
+  A plain "N× the median" rule was rejected: Booli has a long tail of genuinely hot homes
+  (bursts on both sites) and cutting them pushed H% up 1–4 pts every week.
+- **Schedule:** `hemnet-ad-daily` 05:30 → 00:05 UTC and `weekly-new-listings` Mon 06:15 →
+  Mon 00:45 UTC, so Monday's walk includes all of Sunday and the post is final by ~11:45 Sydney.
+
 ## 2026-11-17 — Booli card dates, W46 cohort rebuilt, "Sellers paying" line removed
 
 - **Booli card ages:** around 15 Nov Booli shortened its card age text ('2 dagar på Booli' →
