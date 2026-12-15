@@ -6,6 +6,24 @@ before it's fixed.
 
 ---
 
+## 2026-12-15 — Second-pass cohort matcher over the Hemnet ad registry
+
+- **Problem:** cohort capture (pairs ÷ Hemnet's new paid+free for-sale ads) fell from
+  ~85–90% Stockholm / ~65–70% VG in Sep–Oct to 38% / 36% for the week of 7 Dec. Booli
+  discovery was not the cause (92% of that week's new Hemnet ads were in `booli_listing`).
+  The losses were in matching: `hemnet-targeted-match` searches Hemnet once (Mon 03:00) with
+  tight filters, so it missed homes whose Hemnet ad went for sale after that run (13% of
+  homes go for sale on Hemnet 1–7 days after Booli), whose price moved >5%, whose rooms were
+  half-rooms, whose street carried floor text, or whose two sites hold different postcodes
+  (the same home: 51 of 87 W50 candidates).
+- **Fix:** `cohort-registry-match.js` (Mon + Thu 06:10 UTC) takes the latest two cohorts'
+  `cohort_unmatched` rows and matches them against `hemnet_ad_registry` (street with floor/flat
+  text stripped, same municipality, published/first seen ±7 days, paid or free package; price
+  ±15%, rooms ±1, area ±15%; postcode must agree unless the prices agree within 2%), confirms
+  on the live Hemnet ad, and writes the pair with a same-moment day-0 reading. New column
+  `cohort_pairs.matched_by` = 'registry' (NULL = original path). Dry run: W49 273 → 417
+  (+144), W50 158 → 235 (+77). Existing pairs and past H% are unchanged.
+
 ## 2026-12-08 — Views like-for-like: one-site view spikes left out; ad scrape times moved
 
 - **One-site view spikes** are now left out of the like-for-like H% (`lib/views-like-for-like.js`,
